@@ -121,6 +121,7 @@ def regression(data, phi,q,titre):
 
 
 def ridgereg(data, titre):
+    #
     x=data[0]
     y=data[1]
     p=len(y)

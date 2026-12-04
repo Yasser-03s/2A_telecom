@@ -23,6 +23,11 @@ gray_red= ListedColormap(np.vstack([cm.gray(np.linspace(0, 1, 256)), [1, 0, 0, 1
 img= plt.imread("./EAN13.jpg");
 bw= (img[:,:, 0]+img[:,:, 1]+img[:,:, 2])/3;
 
+img2= plt.imread("./ean_13.png");
+bw2= (img2[:,:, 0]+img2[:,:, 1]+img2[:,:, 2])/3;
+
+img3= plt.imread("./images.png");
+bw3= (img3[:,:, 0]+img3[:,:, 1]+img3[:,:, 2])/3;
 
 # img = mpimg.bw
 
@@ -33,6 +38,7 @@ def rayon_manuel(img):
     points = plt.ginput(2)
 
     plt.close() 
+    print(points)
     return points
 
 def lecture(img, rayons= [rayon_manuel(img)]):
@@ -88,7 +94,7 @@ def lecture(img, rayons= [rayon_manuel(img)]):
         #----------------------------------
         
         
-        indices_noires= np.where(profil_binaire == 1)[0]
+        indices_noires= np.where(profil_binaire == 0)[0]
         debut= indices_noires[0]
         fin= indices_noires[-1]
         largeur= fin -debut +1
